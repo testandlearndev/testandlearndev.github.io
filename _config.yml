@@ -1,0 +1,19 @@
+title: Jay's Notes
+description: Reinforcement learning, sequential decision-making and optimization — written out carefully.
+author: Jay
+url: https://testandlearndev.github.io
+baseurl: ""
+github: testandlearndev
+
+markdown: kramdown
+kramdown:
+  math_engine: mathjax
+  input: GFM
+  syntax_highlighter: rouge
+
+permalink: /blog/:year/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

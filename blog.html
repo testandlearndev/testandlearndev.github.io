@@ -1,0 +1,23 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+math: false
+---
+<h1>Blog</h1>
+
+{% assign grouped = site.posts | where_exp: "p", "p.series" | group_by: "series" %}
+{% for g in grouped %}
+<h2 id="{{ g.name | slugify }}">{{ g.name }}</h2>
+<ol>
+  {% assign parts = g.items | sort: "part" %}
+  {% for p in parts %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
+</ol>
+{% endfor %}
+
+<h2>All posts</h2>
+<ul class="post-list">
+{% for post in site.posts %}
+  <li><time>{{ post.date | date: "%b %-d, %Y" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>

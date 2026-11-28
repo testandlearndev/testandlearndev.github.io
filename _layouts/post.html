@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<article class="post">
+  <h1>{{ page.title }}</h1>
+  <p class="meta">
+    {{ page.date | date: "%B %-d, %Y" }}
+    {% if page.series %} · Series: <a href="{{ '/blog/' | relative_url }}#{{ page.series | slugify }}">{{ page.series }}</a>{% endif %}
+    {% if page.tags.size > 0 %} · {% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% endif %}
+  </p>
+  {{ content }}
+
+  {% if page.series %}
+  {% assign parts = site.posts | where: "series", page.series | sort: "part" %}
+  <aside class="series-box">
+    <strong>{{ page.series }}</strong>
+    <ol>
+      {% for p in parts %}
+      <li>{% if p.url == page.url %}<strong>{{ p.title }}</strong>{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </aside>
+  {% endif %}
+
+  <nav class="post-nav">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
+  </nav>
+</article>
